@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard – Quanto siamo davvero liberi?</title>
+  <style>
+    :root{
+      --bg:#f4f8fb;
+      --card:#ffffff;
+      --text:#13212b;
+      --muted:#5f7383;
+      --line:rgba(16,43,68,.12);
+      --blue:#155eef;
+      --teal:#0f9f9a;
+      --gold:#d9a441;
+      --shadow:0 18px 48px rgba(18,40,64,.10);
+      --radius:24px;
+      --max:1180px;
+    }
+
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+      background:
+        radial-gradient(circle at top right, rgba(21,94,239,.08), transparent 22%),
+        radial-gradient(circle at left 20%, rgba(15,159,154,.08), transparent 18%),
+        linear-gradient(180deg, #f7fbff 0%, #f3f8fb 100%);
+      color:var(--text);
+      line-height:1.6;
+    }
+
+    .wrap{
+      max-width:var(--max);
+      margin:0 auto;
+      padding:28px 20px 40px;
+    }
+
+    .hero{
+      background:linear-gradient(135deg, rgba(18,84,210,.98), rgba(15,159,154,.96));
+      color:#fff;
+      border-radius:28px;
+      padding:34px 24px;
+      box-shadow:var(--shadow);
+      margin-bottom:24px;
+    }
+
+    .eyebrow{
+      display:inline-block;
+      padding:8px 14px;
+      border-radius:999px;
+      background:rgba(255,255,255,.14);
+      border:1px solid rgba(255,255,255,.18);
+      font-size:12px;
+      text-transform:uppercase;
+      letter-spacing:.09em;
+      margin-bottom:16px;
+    }
+
+    h1{
+      margin:0 0 10px;
+      font-size:clamp(32px,5vw,56px);
+      line-height:1.05;
+      letter-spacing:-.03em;
+      font-family:Georgia,"Times New Roman",serif;
+    }
+
+    .sub{
+      max-width:900px;
+      font-size:18px;
+      color:rgba(255,255,255,.92);
+    }
+
+    .toolbar{
+      display:flex;
+      gap:12px;
+      flex-wrap:wrap;
+      margin-top:18px;
+    }
+
+    .btn{
+      appearance:none;
+      border:none;
+      cursor:pointer;
+      padding:12px 18px;
+      border-radius:999px;
+      font-size:15px;
+      font-weight:800;
+      text-decoration:none;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+    }
+
+    .btn-primary{
+      background:#fff;
+      color:#0f3d8f;
+    }
+
+    .btn-secondary{
+      background:rgba(255,255,255,.12);
+      color:#fff;
+      border:1px solid rgba(255,255,255,.22);
+    }
+
+    .grid{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:16px;
+      margin-bottom:24px;
+    }
+
+    .card{
+      background:var(--card);
+      border:1px solid var(--line);
+      border-radius:24px;
+      box-shadow:var(--shadow);
+    }
+
+    .stat{
+      padding:22px;
+    }
+
+    .stat-number{
+      font-size:42px;
+      font-weight:800;
+      line-height:1;
+      margin-bottom:10px;
+      color:#0f3d8f;
+    }
+
+    .stat-label{
+      color:var(--muted);
+      font-size:15px;
+      line-height:1.6;
+    }
+
+    .panel{
+      padding:24px;
+    }
+
+    .panel h2{
+      margin:0 0 12px;
+      font-size:28px;
+      line-height:1.15;
+      letter-spacing:-.02em;
+    }
+
+    .meta{
+      color:var(--muted);
+      font-size:14px;
+      margin-bottom:16px;
+    }
+
+    .list{
+      display:grid;
+      gap:14px;
+    }
+
+    .item{
+      border:1px solid var(--line);
+      border-radius:18px;
+      padding:16px;
+      background:#fbfdff;
+    }
+
+    .item-top{
+      display:flex;
+      justify-content:space-between;
+      gap:12px;
+      flex-wrap:wrap;
+      margin-bottom:8px;
+      font-size:13px;
+      color:var(--muted);
+    }
+
+    .item-id{
+      font-weight:800;
+      color:#8b6417;
+    }
+
+    .item-text{
+      color:#223745;
+      font-size:16px;
+      line-height:1.75;
+      white-space:pre-wrap;
+    }
+
+    .empty{
+      padding:20px;
+      border:1px dashed var(--line);
+      border-radius:18px;
+      color:var(--muted);
+      background:#fff;
+    }
+
+    .status{
+      margin-top:12px;
+      font-size:14px;
+      color:var(--muted);
+    }
+
+    @media (max-width:900px){
+      .grid{
+        grid-template-columns:1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <section class="hero">
+      <div class="eyebrow">San Marino · Monitoraggio osservatorio</div>
+      <h1>Dashboard di controllo</h1>
+      <div class="sub">
+        Questa pagina serve per verificare che gli invii vengano registrati davvero e per vedere i contributi più recenti raccolti dall’osservatorio.
+      </div>
+      <div class="toolbar">
+        <button class="btn btn-primary" id="refreshBtn" type="button">Aggiorna dati</button>
+        <a class="btn btn-secondary" href="/" target="_blank" rel="noopener">Apri il questionario</a>
+      </div>
+      <div class="status" id="statusText">In attesa di caricamento…</div>
+    </section>
+
+    <section class="grid">
+      <div class="card stat">
+        <div class="stat-number" id="totalSubmissions">—</div>
+        <div class="stat-label">invii totali registrati</div>
+      </div>
+
+      <div class="card stat">
+        <div class="stat-number" id="totalTexts">—</div>
+        <div class="stat-label">testi liberi compilati</div>
+      </div>
+
+      <div class="card stat">
+        <div class="stat-number" id="latestCount">—</div>
+        <div class="stat-label">ultimi contributi caricati in questa vista</div>
+      </div>
+    </section>
+
+    <section class="card panel">
+      <h2>Ultimi contributi</h2>
+      <div class="meta">
+        Qui vedi gli ultimi 10 invii registrati dal database.
+      </div>
+      <div class="list" id="latestList">
+        <div class="empty">Nessun dato caricato.</div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const totalSubmissionsEl = document.getElementById("totalSubmissions");
+    const totalTextsEl = document.getElementById("totalTexts");
+    const latestCountEl = document.getElementById("latestCount");
+    const latestListEl = document.getElementById("latestList");
+    const statusTextEl = document.getElementById("statusText");
+    const refreshBtn = document.getElementById("refreshBtn");
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+    function formatDate(value) {
+      if (!value) return "Data non disponibile";
+      const date = new Date(value);
+      if (Number.isNaN(date.getTime())) return value;
+      return date.toLocaleString("it-IT");
+    }
+
+    async function loadStats() {
+      statusTextEl.textContent = "Caricamento in corso…";
+
+      try {
+        const response = await fetch("/api/stats", {
+          method: "GET",
+          headers: {
+            "Accept": "application/json"
+          }
+        });
+
+        if (!response.ok) {
+          throw new Error("Errore nel recupero dati");
+        }
+
+        const data = await response.json();
+
+        if (!data.ok) {
+          throw new Error(data.error || "Risposta non valida");
+        }
+
+        totalSubmissionsEl.textContent = data.totalSubmissions ?? 0;
+        totalTextsEl.textContent = data.totalTexts ?? 0;
+        latestCountEl.textContent = Array.isArray(data.latest) ? data.latest.length : 0;
+
+        if (!Array.isArray(data.latest) || data.latest.length === 0) {
+          latestListEl.innerHTML = `
+            <div class="empty">Non risultano ancora invii nel database.</div>
+          `;
+        } else {
+          latestListEl.innerHTML = data.latest.map(item => {
+            const freeText = item.free_text && item.free_text.trim()
+              ? escapeHtml(item.free_text)
+              : "<em>Nessun testo libero inserito.</em>";
+
+            return `
+              <article class="item">
+                <div class="item-top">
+                  <div class="item-id">#${escapeHtml(item.id)}</div>
+                  <div>${escapeHtml(formatDate(item.created_at))}</div>
+                  <div>source: ${escapeHtml(item.source || "—")}</div>
+                  <div>version: ${escapeHtml(item.version || "—")}</div>
+                </div>
+                <div class="item-text">${freeText}</div>
+              </article>
+            `;
+          }).join("");
+        }
+
+        statusTextEl.textContent = "Dati aggiornati correttamente.";
+      } catch (error) {
+        console.error(error);
+        totalSubmissionsEl.textContent = "—";
+        totalTextsEl.textContent = "—";
+        latestCountEl.textContent = "—";
+        latestListEl.innerHTML = `
+          <div class="empty">Errore nel caricamento dei dati.</div>
+        `;
+        statusTextEl.textContent = "Errore nel recupero dati.";
+      }
+    }
+
+    refreshBtn.addEventListener("click", loadStats);
+    loadStats();
+  </script>
+</body>
+</html>

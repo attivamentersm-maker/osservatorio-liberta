@@ -1,0 +1,1302 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quanto siamo davvero liberi?</title>
+  <meta
+    name="description"
+    content="A San Marino, un osservatorio civico sulla libertà reale: riconoscimento, supporti alla decisione, vita nella comunità e progetto di vita."
+  />
+  <style>
+    :root{
+      --bg:#f4f8fb;
+      --bg-soft:#fbfdff;
+      --card:#ffffff;
+      --text:#13212b;
+      --muted:#5f7383;
+      --line:rgba(16,43,68,.12);
+
+      --blue:#155eef;
+      --blue-deep:#0f3d8f;
+      --blue-soft:#eaf2ff;
+
+      --teal:#0f9f9a;
+      --teal-soft:#e8fbfa;
+
+      --gold:#d9a441;
+      --gold-soft:#fff6e4;
+
+      --shadow:0 18px 48px rgba(18,40,64,.10);
+      --shadow-soft:0 10px 24px rgba(18,40,64,.07);
+
+      --radius:26px;
+      --radius-sm:18px;
+      --max:1180px;
+    }
+
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+      color:var(--text);
+      background:
+        radial-gradient(circle at top right, rgba(21,94,239,.08), transparent 22%),
+        radial-gradient(circle at left 20%, rgba(15,159,154,.08), transparent 18%),
+        linear-gradient(180deg, #f7fbff 0%, #f3f8fb 100%);
+      line-height:1.6;
+    }
+
+    a{color:inherit}
+    .wrap{max-width:var(--max);margin:0 auto;padding:0 20px}
+    .section{padding:30px 0}
+    .card{
+      background:var(--card);
+      border:1px solid var(--line);
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+    }
+
+    .hero{padding:34px 0 22px}
+    .hero-panel{
+      position:relative;
+      overflow:hidden;
+      padding:52px 28px 34px;
+      background:linear-gradient(135deg, rgba(18,84,210,.98), rgba(15,159,154,.96));
+      color:#fff;
+      border:none;
+    }
+
+    .hero-panel::before{
+      content:"";
+      position:absolute;
+      right:-120px;
+      top:-120px;
+      width:320px;
+      height:320px;
+      border-radius:50%;
+      background:rgba(255,255,255,.08);
+    }
+
+    .hero-panel::after{
+      content:"";
+      position:absolute;
+      left:-100px;
+      bottom:-100px;
+      width:260px;
+      height:260px;
+      border-radius:50%;
+      background:rgba(255,255,255,.06);
+    }
+
+    .eyebrow{
+      display:inline-block;
+      padding:8px 14px;
+      border-radius:999px;
+      background:rgba(255,255,255,.14);
+      border:1px solid rgba(255,255,255,.18);
+      font-size:12px;
+      text-transform:uppercase;
+      letter-spacing:.09em;
+      margin-bottom:18px;
+    }
+
+    h1{
+      margin:0;
+      font-family:Georgia,"Times New Roman",serif;
+      font-size:clamp(42px,7vw,80px);
+      line-height:1.02;
+      letter-spacing:-.03em;
+    }
+
+    .hero-sub{
+      max-width:920px;
+      margin:16px auto 0;
+      font-size:clamp(18px,2vw,25px);
+      line-height:1.55;
+      color:rgba(255,255,255,.96);
+    }
+
+    .hero-micro{
+      max-width:900px;
+      margin:16px auto 0;
+      font-size:16px;
+      line-height:1.85;
+      color:rgba(255,255,255,.82);
+    }
+
+    .hero-grid{
+      display:grid;
+      grid-template-columns:1.25fr .75fr;
+      gap:22px;
+      margin-top:34px;
+      align-items:start;
+      position:relative;
+      z-index:1;
+    }
+
+    .metrics{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:14px;
+    }
+
+    .metric{
+      min-height:122px;
+      padding:18px;
+      border-radius:22px;
+      background:rgba(255,255,255,.12);
+      border:1px solid rgba(255,255,255,.16);
+      backdrop-filter:blur(4px);
+    }
+
+    .metric-number{
+      font-size:38px;
+      line-height:1;
+      font-weight:800;
+      margin-bottom:10px;
+      color:#fff;
+    }
+
+    .metric-label{
+      font-size:14px;
+      line-height:1.55;
+      color:rgba(255,255,255,.84);
+    }
+
+    .hero-box{
+      min-height:100%;
+      padding:22px;
+      border-radius:24px;
+      background:rgba(255,255,255,.12);
+      border:1px solid rgba(255,255,255,.16);
+      backdrop-filter:blur(4px);
+    }
+
+    .hero-box h3{
+      margin:0 0 10px;
+      font-size:17px;
+      color:#fff;
+    }
+
+    .hero-box p{
+      margin:0;
+      color:rgba(255,255,255,.84);
+      font-size:15px;
+      line-height:1.8;
+    }
+
+    .cta-row{
+      display:flex;
+      flex-wrap:wrap;
+      gap:14px;
+      margin-top:28px;
+      justify-content:center;
+    }
+
+    .btn{
+      appearance:none;
+      border:none;
+      cursor:pointer;
+      text-decoration:none;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:10px;
+      padding:15px 24px;
+      border-radius:999px;
+      font-size:16px;
+      font-weight:800;
+      transition:.2s ease;
+    }
+
+    .btn:hover{transform:translateY(-1px)}
+
+    .btn-primary{
+      background:#fff;
+      color:var(--blue-deep);
+      box-shadow:0 12px 26px rgba(0,0,0,.18);
+    }
+
+    .btn-secondary{
+      background:rgba(255,255,255,.12);
+      color:#fff;
+      border:1px solid rgba(255,255,255,.22);
+    }
+
+    .intro-grid{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:18px;
+    }
+
+    .intro-card{
+      padding:24px;
+      background:linear-gradient(180deg,#fff,#f9fcff);
+    }
+
+    .kicker{
+      font-size:12px;
+      text-transform:uppercase;
+      letter-spacing:.08em;
+      color:var(--blue-deep);
+      margin-bottom:10px;
+      font-weight:800;
+    }
+
+    .intro-card h3{
+      margin:0 0 12px;
+      font-size:22px;
+      line-height:1.2;
+    }
+
+    .intro-card p{
+      margin:0;
+      color:var(--muted);
+      font-size:15px;
+      line-height:1.8;
+    }
+
+    .statement{
+      padding:28px;
+      background:linear-gradient(180deg,#ffffff,#f7fbff);
+      font-size:24px;
+      line-height:1.5;
+      letter-spacing:-.015em;
+    }
+
+    .statement strong{color:var(--blue-deep)}
+
+    .quote-band{
+      padding:26px 28px;
+      background:linear-gradient(180deg,#f7fcff,#eef7ff);
+      border:1px solid var(--line);
+      border-radius:var(--radius);
+      box-shadow:var(--shadow-soft);
+    }
+
+    .quote-band p{
+      margin:0;
+      font-size:23px;
+      line-height:1.55;
+      max-width:950px;
+      color:#213647;
+    }
+
+    .quote-band .small{
+      margin-top:12px;
+      font-size:14px;
+      color:var(--muted);
+      line-height:1.8;
+    }
+
+    .flow-wrap{display:none}
+    .flow-shell{
+      position:relative;
+      overflow:hidden;
+      padding:24px;
+      background:linear-gradient(180deg,#ffffff,#f9fcff);
+    }
+
+    .topbar{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:16px;
+      flex-wrap:wrap;
+      margin-bottom:20px;
+    }
+
+    .progress-side{
+      flex:1;
+      min-width:240px;
+    }
+
+    .progress-meta{
+      font-size:13px;
+      color:var(--muted);
+      text-transform:uppercase;
+      letter-spacing:.08em;
+    }
+
+    .progress-track{
+      margin-top:10px;
+      height:12px;
+      width:100%;
+      background:#dfefff;
+      border-radius:999px;
+      overflow:hidden;
+      border:1px solid rgba(21,94,239,.10);
+    }
+
+    .progress-bar{
+      width:0%;
+      height:100%;
+      border-radius:999px;
+      background:linear-gradient(90deg,var(--teal),var(--blue));
+      transition:width .35s ease;
+    }
+
+    .phase-chip{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:9px 13px;
+      border-radius:999px;
+      background:var(--gold-soft);
+      border:1px solid rgba(217,164,65,.22);
+      color:#8b6417;
+      font-size:13px;
+      font-weight:700;
+    }
+
+    .question-wrap{
+      min-height:500px;
+      display:flex;
+      flex-direction:column;
+    }
+
+    .phase-title{
+      font-size:12px;
+      text-transform:uppercase;
+      letter-spacing:.08em;
+      color:var(--blue-deep);
+      font-weight:800;
+      margin-bottom:12px;
+    }
+
+    .question-title{
+      margin:0 0 14px;
+      font-size:clamp(30px,4vw,44px);
+      line-height:1.18;
+      letter-spacing:-.03em;
+      color:#162d3c;
+    }
+
+    .question-text{
+      max-width:860px;
+      margin-bottom:20px;
+      color:#334c5d;
+      font-size:18px;
+      line-height:1.85;
+    }
+
+    .mini-note{
+      max-width:880px;
+      margin-bottom:22px;
+      padding:15px 17px;
+      border-radius:18px;
+      background:var(--blue-soft);
+      border:1px solid rgba(21,94,239,.10);
+      color:#35506a;
+      font-size:14px;
+      line-height:1.8;
+    }
+
+    .answers{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:14px;
+      max-width:960px;
+      margin-bottom:22px;
+    }
+
+    .answer-btn{
+      appearance:none;
+      cursor:pointer;
+      border:1px solid rgba(21,94,239,.14);
+      background:#fff;
+      color:var(--text);
+      border-radius:22px;
+      text-align:left;
+      padding:18px 18px;
+      font-size:17px;
+      line-height:1.55;
+      min-height:88px;
+      box-shadow:0 8px 18px rgba(21,94,239,.05);
+      transition:.18s ease;
+    }
+
+    .answer-btn:hover{
+      transform:translateY(-1px);
+      background:#f8fbff;
+      border-color:rgba(21,94,239,.26);
+    }
+
+    .answer-btn.selected{
+      background:linear-gradient(135deg,var(--blue),var(--teal));
+      color:#fff;
+      border-color:transparent;
+      box-shadow:0 14px 26px rgba(21,94,239,.22);
+    }
+
+    .free-box{
+      max-width:960px;
+      margin-top:4px;
+      margin-bottom:10px;
+    }
+
+    .free-box label{
+      display:block;
+      margin-bottom:10px;
+      font-size:16px;
+      font-weight:800;
+      color:#233948;
+    }
+
+    .free-box textarea{
+      width:100%;
+      min-height:210px;
+      resize:vertical;
+      padding:18px;
+      border-radius:22px;
+      border:1px solid rgba(21,94,239,.14);
+      background:#fff;
+      color:var(--text);
+      font:inherit;
+      font-size:16px;
+      line-height:1.75;
+      box-shadow:0 8px 18px rgba(21,94,239,.05);
+    }
+
+    .free-box textarea:focus{
+      outline:none;
+      border-color:var(--blue);
+      box-shadow:0 0 0 4px rgba(21,94,239,.08);
+    }
+
+    .nav-row{
+      display:flex;
+      justify-content:space-between;
+      gap:12px;
+      align-items:center;
+      flex-wrap:wrap;
+      margin-top:auto;
+      padding-top:10px;
+    }
+
+    .nav-left,.nav-right{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+    }
+
+    .nav-btn{
+      appearance:none;
+      cursor:pointer;
+      padding:12px 18px;
+      border-radius:999px;
+      font-size:15px;
+      font-weight:800;
+      border:1px solid var(--line);
+      background:#fff;
+      color:var(--text);
+    }
+
+    .nav-btn.primary{
+      background:linear-gradient(135deg,var(--blue),var(--teal));
+      color:#fff;
+      border:none;
+    }
+
+    .nav-btn:disabled{
+      opacity:.45;
+      cursor:not-allowed;
+    }
+
+    .final-wrap{display:none}
+    .final-grid{
+      display:grid;
+      grid-template-columns:1.1fr .9fr;
+      gap:22px;
+    }
+
+    .final-main,.final-side{
+      padding:26px;
+      background:linear-gradient(180deg,#ffffff,#f9fcff);
+    }
+
+    .final-main h2{
+      margin:0 0 14px;
+      font-size:clamp(32px,4vw,52px);
+      line-height:1.1;
+      letter-spacing:-.03em;
+      color:#162d3c;
+    }
+
+    .final-main p{
+      margin:0 0 14px;
+      color:#35506a;
+      font-size:18px;
+      line-height:1.85;
+    }
+
+    .insights{
+      display:grid;
+      gap:14px;
+      margin-top:22px;
+    }
+
+    .insight{
+      padding:18px;
+      border-radius:20px;
+      border:1px solid var(--line);
+      background:#f7fbff;
+    }
+
+    .insight strong{
+      display:block;
+      margin-bottom:6px;
+      font-size:15px;
+      text-transform:uppercase;
+      letter-spacing:.05em;
+      color:var(--blue-deep);
+    }
+
+    .insight span{
+      color:#466074;
+      font-size:15px;
+      line-height:1.75;
+    }
+
+    .quote-card{
+      padding:22px;
+      border-radius:22px;
+      border:1px solid var(--line);
+      background:#fffefb;
+      margin-bottom:16px;
+    }
+
+    .quote-card .label{
+      font-size:12px;
+      text-transform:uppercase;
+      letter-spacing:.08em;
+      color:#8b6417;
+      font-weight:800;
+      margin-bottom:10px;
+    }
+
+    .quote-card .text{
+      font-size:18px;
+      line-height:1.8;
+      color:#283e4d;
+      white-space:pre-wrap;
+    }
+
+    .pill-row{
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+      margin-top:18px;
+    }
+
+    .pill{
+      padding:10px 14px;
+      border-radius:999px;
+      font-size:14px;
+      color:#385365;
+      background:#eef7ff;
+      border:1px solid rgba(21,94,239,.10);
+    }
+
+    .footer-note{
+      margin-top:18px;
+      color:var(--muted);
+      font-size:14px;
+      line-height:1.8;
+    }
+
+    .reveal{
+      animation:fadeInUp .42s ease;
+    }
+
+    @keyframes fadeInUp{
+      from{opacity:0;transform:translateY(14px)}
+      to{opacity:1;transform:translateY(0)}
+    }
+
+    @media (max-width:980px){
+      .hero-grid,
+      .intro-grid,
+      .final-grid{
+        grid-template-columns:1fr;
+      }
+      .metrics{
+        grid-template-columns:1fr;
+      }
+    }
+
+    @media (max-width:760px){
+      .answers{
+        grid-template-columns:1fr;
+      }
+      .hero-panel{
+        padding:38px 18px 24px;
+      }
+      .statement{
+        padding:22px;
+        font-size:21px;
+      }
+      .question-wrap{
+        min-height:auto;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+
+    <section class="hero">
+      <div class="hero-panel card">
+        <div style="text-align:center; position:relative; z-index:1;">
+          <div class="eyebrow">San Marino · Osservatorio civico sulla libertà reale</div>
+          <h1>Quanto siamo davvero liberi?</h1>
+          <div class="hero-sub">
+            A San Marino, una riflessione civica sul riconoscimento della persona, sui supporti alla decisione, sulla possibilità di scegliere e sul diritto di vivere nella comunità senza interferenze o sostituzioni indebite.
+          </div>
+          <div class="hero-micro">
+            Non parliamo di libertà in astratto. Parliamo della libertà concreta di essere riconosciuti come soggetti di diritto, di prendere decisioni sulla propria vita anche quando ciò richiede supporti adeguati, linguaggi comprensibili, tempo, facilitazione e sostegni rispettosi, e di poter costruire un autentico Progetto individualizzato di Vita.
+          </div>
+        </div>
+
+        <div class="hero-grid">
+          <div>
+            <div class="metrics">
+              <div class="metric">
+                <div class="metric-number" id="metricQuestions">24</div>
+                <div class="metric-label">domande per attraversare il tema con profondità, senza ridurlo a un sondaggio sbrigativo</div>
+              </div>
+              <div class="metric">
+                <div class="metric-number">5</div>
+                <div class="metric-label">snodi: riconoscimento, supporti alla decisione, vita nella comunità, progetto di vita, responsabilità collettiva</div>
+              </div>
+              <div class="metric">
+                <div class="metric-number">1</div>
+                <div class="metric-label">domanda di fondo: quanto vale la libertà, se non è realmente accessibile a tutti nello stesso modo?</div>
+              </div>
+            </div>
+
+            <div class="cta-row">
+              <button class="btn btn-primary" id="startBtn" type="button">Entra e rispondi</button>
+              <a class="btn btn-secondary" href="#perche">Perché questa domanda</a>
+            </div>
+          </div>
+
+          <div class="hero-box">
+            <h3>Perché nasce questo spazio</h3>
+            <p>
+              Perché la libertà viene spesso raccontata come un principio generale, mentre nella vita reale si misura in modo più concreto:
+              nella possibilità di decidere, di essere ascoltati, di non essere sostituiti, di non dover dipendere per forza da scelte fatte da altri e di poter contare sui supporti necessari perché anche chi ha bisogni cognitivi, comunicativi o relazionali più complessi possa decidere davvero.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="perche">
+      <div class="intro-grid">
+        <div class="intro-card card">
+          <div class="kicker">Primo asse</div>
+          <h3>Essere riconosciuti</h3>
+          <p>
+            La libertà comincia dal modo in cui una persona viene considerata: come soggetto capace di esprimere volontà, preferenze e decisioni, oppure come qualcuno di cui altri interpretano, filtrano o sostituiscono la voce.
+          </p>
+        </div>
+
+        <div class="intro-card card">
+          <div class="kicker">Secondo asse</div>
+          <h3>Essere sostenuti senza essere sostituiti</h3>
+          <p>
+            Autonomia non significa solitudine. In molti casi, decidere davvero richiede supporti, tempi, mediazioni, linguaggi accessibili e persone preparate. Il punto è che questi sostegni aiutino la persona a decidere, non decidano al posto suo.
+          </p>
+        </div>
+
+        <div class="intro-card card">
+          <div class="kicker">Nodo concreto</div>
+          <h3>Progetto di Vita</h3>
+          <p>
+            La libertà non riguarda solo l’oggi. Riguarda anche la possibilità di immaginare, progettare e costruire il proprio percorso nel tempo, secondo preferenze, desideri, relazioni e obiettivi che appartengono davvero alla persona.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="statement card">
+        La libertà non si misura soltanto nel poter fare qualcosa. <strong>Si misura nel poter decidere.</strong> E, per molte persone, si misura anche nella possibilità di avere i supporti giusti per farlo senza essere invase, condizionate o sostituite.
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="quote-band">
+        <p>
+          Quando una persona viene esclusa dalle decisioni che la riguardano, oppure quando non può scegliere davvero come vivere, o ancora quando mancano i sostegni necessari per permetterle di decidere in modo autonomo, il problema non è soltanto individuale. È un problema collettivo. Riguarda cittadinanza, dignità, partecipazione e libertà.
+        </p>
+        <div class="small">
+          Questo percorso è aperto a tutti: persone con disabilità, famiglie, cittadini, operatori, persone che osservano, che si interrogano, che forse non ci avevano mai pensato fino in fondo.
+        </div>
+      </div>
+    </section>
+
+    <section class="section flow-wrap" id="flowWrap">
+      <div class="flow-shell card">
+        <div class="topbar">
+          <div class="progress-side">
+            <div class="progress-meta" id="progressMeta">Passaggio 1 di 24</div>
+            <div class="progress-track">
+              <div class="progress-bar" id="progressBar"></div>
+            </div>
+          </div>
+          <div class="phase-chip" id="phaseChip">Sezione: Riconoscimento</div>
+        </div>
+
+        <div class="question-wrap reveal" id="questionWrap"></div>
+      </div>
+    </section>
+
+    <section class="section final-wrap" id="finalWrap">
+      <div class="final-grid">
+        <div class="final-main card">
+          <h2>La libertà non è distribuita allo stesso modo.</h2>
+          <p>
+            Le risposte raccolte lungo questo percorso non servono a chiudere il discorso, ma ad aprirlo meglio. Mostrano una cosa essenziale: la libertà non coincide soltanto con l’assenza di ostacoli visibili. Coincide con la possibilità reale di essere riconosciuti nelle proprie scelte, di avere i sostegni giusti per esprimerle e di viverle nella comunità.
+          </p>
+          <p>
+            Quando una persona non viene considerata pienamente capace di decidere, oppure quando i supporti necessari non esistono o diventano invasione, oppure quando la sua vita è organizzata soprattutto da altri, la libertà si restringe. Anche se tutto questo viene chiamato aiuto, protezione o organizzazione, resta il fatto che la scelta si allontana.
+          </p>
+          <p>
+            Per questo la domanda iniziale resta lì, più viva di prima: <strong>quanto siamo davvero liberi, se la libertà concreta non è garantita a tutti nello stesso modo e con gli stessi sostegni?</strong>
+          </p>
+
+          <div class="insights">
+            <div class="insight">
+              <strong>Riconoscimento</strong>
+              <span>Una persona non è davvero libera se la sua voce viene filtrata, sostituita o aggirata nelle decisioni che la riguardano.</span>
+            </div>
+            <div class="insight">
+              <strong>Supporti alla decisione</strong>
+              <span>La libertà non richiede assenza di bisogni. Richiede che i sostegni necessari esistano, siano rispettosi e aiutino la persona a decidere, non a essere decisa da altri.</span>
+            </div>
+            <div class="insight">
+              <strong>Progetto di Vita</strong>
+              <span>La libertà riguarda anche il tempo, il futuro, la possibilità di immaginare e costruire un percorso che appartenga davvero alla persona.</span>
+            </div>
+          </div>
+
+          <div class="cta-row" style="justify-content:flex-start; margin-top:24px;">
+            <button class="btn btn-primary" id="restartBtn" type="button">Ricomincia</button>
+            <button class="btn btn-secondary" id="shareBtn" type="button" style="background:var(--blue-soft); color:var(--blue-deep); border:1px solid rgba(21,94,239,.12);">
+              Condividi questa riflessione
+            </button>
+          </div>
+        </div>
+
+        <div class="final-side card">
+          <div class="quote-card">
+            <div class="label">La tua riflessione finale</div>
+            <div class="text" id="userReflectionText">Nessuna riflessione testuale è stata inserita.</div>
+          </div>
+
+          <div class="quote-card">
+            <div class="label">Parole che restano</div>
+            <div class="pill-row">
+              <div class="pill">riconoscimento</div>
+              <div class="pill">supporti</div>
+              <div class="pill">scelta</div>
+              <div class="pill">autonomia</div>
+              <div class="pill">comunità</div>
+              <div class="pill">dignità</div>
+              <div class="pill">progetto di vita</div>
+              <div class="pill">libertà reale</div>
+            </div>
+          </div>
+
+          <div class="footer-note">
+            Questa non è una domanda da archiviare. È una domanda da portare fuori da qui: nelle conversazioni, nelle famiglie, nei servizi, nelle istituzioni, nella cultura pubblica di San Marino.
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <script>
+    (function () {
+      const questions = [
+        {
+          phase: "Riconoscimento",
+          title: "Essere riconosciuti come persone che decidono",
+          text: "Secondo te, tutte le persone sono davvero considerate capaci di decidere della propria vita?",
+          note: "Qui la questione non è astratta. Riguarda il modo in cui una persona viene vista: come soggetto che decide oppure come soggetto da gestire.",
+          options: [
+            "Sì, in larga misura",
+            "No, non davvero",
+            "Solo alcune persone",
+            "Dipende molto dai contesti"
+          ]
+        },
+        {
+          phase: "Riconoscimento",
+          title: "Parlare con una persona o parlare sopra di lei",
+          text: "Ti è mai capitato di vedere qualcuno rivolgersi ad altri invece che direttamente alla persona interessata?",
+          note: "Anche questi piccoli gesti dicono molto: chi viene considerato titolare della parola e chi no.",
+          options: [
+            "Sì, spesso",
+            "Qualche volta",
+            "Raramente",
+            "Mai notato"
+          ]
+        },
+        {
+          phase: "Riconoscimento",
+          title: "Protezione o sostituzione",
+          text: "Secondo te, nella nostra cultura si confonde ancora troppo spesso la protezione con il prendere il posto di una persona nelle sue decisioni?",
+          options: [
+            "Sì, molto spesso",
+            "Abbastanza",
+            "Poco",
+            "Per niente"
+          ]
+        },
+        {
+          phase: "Riconoscimento",
+          title: "Voce e autorevolezza",
+          text: "Quando una persona esprime una preferenza o una volontà diversa da quella attesa, pensi che venga sempre ascoltata con lo stesso rispetto?",
+          options: [
+            "Sì, quasi sempre",
+            "Non abbastanza",
+            "Solo in parte",
+            "Molto raramente"
+          ]
+        },
+        {
+          phase: "Riconoscimento",
+          title: "Lo sguardo degli altri",
+          text: "Quanto pesa, secondo te, lo sguardo degli altri nel definire chi viene ritenuto davvero capace di scegliere?",
+          options: [
+            "Pesa moltissimo",
+            "Pesa abbastanza",
+            "Pesa poco",
+            "Pesa quasi per niente"
+          ]
+        },
+        {
+          phase: "Riconoscimento",
+          title: "La libertà comincia dal riconoscimento",
+          text: "Se una persona non viene considerata davvero capace di decidere per sé, possiamo dire che sia libera nello stesso modo degli altri?",
+          options: [
+            "No",
+            "Solo formalmente",
+            "Dipende",
+            "Sì"
+          ]
+        },
+        {
+          phase: "Supporti alla decisione",
+          title: "Autonomia non significa essere soli",
+          text: "Secondo te, oggi esistono davvero tutti i supporti necessari perché anche le persone con maggiori difficoltà cognitive o comunicative possano prendere decisioni autonome sulla propria vita?",
+          note: "Parlare di decisione autonoma non significa immaginare persone lasciate sole. Significa chiedersi se esistano supporti giusti, tempi adeguati, linguaggi accessibili e sostegni rispettosi.",
+          options: [
+            "Sì, in misura adeguata",
+            "Esistono solo in parte",
+            "No, sono ancora insufficienti",
+            "Non saprei"
+          ]
+        },
+        {
+          phase: "Supporti alla decisione",
+          title: "Aiutare o sostituire",
+          text: "Quanto è chiaro, nella realtà, il confine tra aiutare una persona a decidere e decidere al posto suo?",
+          options: [
+            "È molto chiaro",
+            "È abbastanza chiaro",
+            "È spesso confuso",
+            "È quasi sempre confuso"
+          ]
+        },
+        {
+          phase: "Supporti alla decisione",
+          title: "Supporti rispettosi e non invasivi",
+          text: "Una persona che ha bisogno di supporti per comprendere, comunicare o scegliere può essere davvero libera solo se questi sostegni sono presenti, rispettosi e non invasivi?",
+          options: [
+            "Sì, assolutamente",
+            "Sì, ma non sempre accade",
+            "Solo in parte",
+            "Non saprei"
+          ]
+        },
+        {
+          phase: "Supporti alla decisione",
+          title: "Quando mancano gli strumenti giusti",
+          text: "Quando mancano strumenti accessibili, tempi adeguati o persone preparate a sostenere una decisione, secondo te viene limitata anche la libertà della persona?",
+          options: [
+            "Sì, chiaramente",
+            "Spesso sì",
+            "Non sempre",
+            "No"
+          ]
+        },
+        {
+          phase: "Scelta e vita nella comunità",
+          title: "Scegliere dove vivere",
+          text: "Oggi tutti hanno davvero la possibilità concreta di scegliere dove vivere?",
+          note: "Una scelta è reale solo se non resta sulla carta e se non dipende interamente dalla disponibilità o dal potere di altri.",
+          options: [
+            "Sì",
+            "No",
+            "Solo alcuni",
+            "Molto meno di quanto diciamo"
+          ]
+        },
+        {
+          phase: "Scelta e vita nella comunità",
+          title: "Scegliere con chi vivere",
+          text: "Quanto ti sembra effettiva, nella realtà, la possibilità di scegliere con chi vivere e con chi condividere la propria quotidianità?",
+          options: [
+            "Molto effettiva",
+            "Abbastanza effettiva",
+            "Limitata",
+            "Molto limitata"
+          ]
+        },
+        {
+          phase: "Scelta e vita nella comunità",
+          title: "Aiuto o dipendenza imposta",
+          text: "Quante volte ciò che viene presentato come aiuto coincide in realtà con una riduzione della scelta personale?",
+          options: [
+            "Molto spesso",
+            "Abbastanza spesso",
+            "Raramente",
+            "Quasi mai"
+          ]
+        },
+        {
+          phase: "Scelta e vita nella comunità",
+          title: "La quotidianità",
+          text: "Quanto conta, secondo te, poter organizzare la propria giornata senza dover dipendere continuamente dalle decisioni o dagli orari di altri?",
+          options: [
+            "È fondamentale",
+            "Conta molto",
+            "Conta abbastanza",
+            "Conta poco"
+          ]
+        },
+        {
+          phase: "Scelta e vita nella comunità",
+          title: "Autonomia non significa solitudine",
+          text: "Secondo te, la società offre più strumenti per rendere una persona libera di scegliere o più strumenti per adattarla a soluzioni già decise?",
+          options: [
+            "Più libertà di scegliere",
+            "Più adattamento a soluzioni decise da altri",
+            "Entrambe in modo equilibrato",
+            "Non saprei"
+          ]
+        },
+        {
+          phase: "Scelta e vita nella comunità",
+          title: "Dipendenze non scelte",
+          text: "Quanto è reale, oggi, la possibilità di vivere nella comunità senza essere spinti verso dipendenze non scelte?",
+          options: [
+            "Molto reale",
+            "Abbastanza reale",
+            "Poco reale",
+            "Per nulla reale"
+          ]
+        },
+        {
+          phase: "Progetto di Vita",
+          title: "Il futuro non riguarda solo l’oggi",
+          text: "La libertà non è solo scegliere oggi. È anche poter immaginare e costruire la propria vita nel tempo. Quanto ti sembra importante tutto questo?",
+          options: [
+            "È essenziale",
+            "È molto importante",
+            "È abbastanza importante",
+            "Non ci avevo mai pensato così"
+          ]
+        },
+        {
+          phase: "Progetto di Vita",
+          title: "Un proprio progetto di vita",
+          text: "Secondo te, ogni persona dovrebbe avere la possibilità di costruire un proprio progetto di vita, basato sulle proprie scelte, preferenze e desideri?",
+          options: [
+            "Sì, sempre",
+            "Sì, ma oggi non accade davvero",
+            "Solo in alcuni casi",
+            "Non so"
+          ]
+        },
+        {
+          phase: "Progetto di Vita",
+          title: "Realtà o carta?",
+          text: "Oggi il progetto di vita è, secondo te, uno strumento reale di libertà oppure qualcosa che resta troppo spesso sulla carta?",
+          options: [
+            "È uno strumento reale",
+            "Esiste, ma è poco applicato",
+            "Resta spesso teorico",
+            "Non saprei"
+          ]
+        },
+        {
+          phase: "Progetto di Vita",
+          title: "Con la persona, non intorno alla persona",
+          text: "Quanto conta che il progetto di vita venga costruito con la persona, e non semplicemente intorno alla persona?",
+          options: [
+            "Conta in modo decisivo",
+            "Conta molto",
+            "Conta abbastanza",
+            "Spesso non viene considerato davvero"
+          ]
+        },
+        {
+          phase: "Libertà concreta",
+          title: "La libertà è uguale per tutti?",
+          text: "Secondo te, la libertà è distribuita allo stesso modo per tutti nella vita reale?",
+          options: [
+            "Sì",
+            "No",
+            "Solo in parte",
+            "Dipende troppo dai contesti"
+          ]
+        },
+        {
+          phase: "Libertà concreta",
+          title: "Adattarsi invece che scegliere",
+          text: "Ti è mai capitato di vedere qualcuno costretto ad adattarsi non per scelta, ma perché mancavano condizioni, supporti o apertura sufficiente?",
+          options: [
+            "Sì, molte volte",
+            "Sì, alcune volte",
+            "Raramente",
+            "Mai"
+          ]
+        },
+        {
+          phase: "Libertà concreta",
+          title: "Il problema di chi è?",
+          text: "Quando una persona non può scegliere davvero la propria vita, pensi che il problema riguardi solo lei oppure l’intera comunità?",
+          options: [
+            "Riguarda l’intera comunità",
+            "Riguarda soprattutto lei",
+            "Riguarda entrambe",
+            "Dipende dai casi"
+          ]
+        },
+        {
+          phase: "Voce aperta",
+          title: "Scrivilo come lo diresti davvero",
+          text: "Hai mai visto, vissuto o capito qualcosa che ti ha fatto pensare: qui non manca solo un servizio, qui manca libertà? E cosa dovrebbe cambiare, concretamente, perché questa libertà sia più reale per tutti, anche per chi ha bisogno di sostegni per decidere?",
+          note: "Puoi scrivere un’esperienza, un episodio, un dubbio, una riflessione o una proposta. Anche poche righe, ma vere.",
+          freeText: true
+        }
+      ];
+
+      let current = 0;
+      const answers = new Array(questions.length).fill(null);
+
+      const startBtn = document.getElementById("startBtn");
+      const flowWrap = document.getElementById("flowWrap");
+      const questionWrap = document.getElementById("questionWrap");
+      const progressMeta = document.getElementById("progressMeta");
+      const progressBar = document.getElementById("progressBar");
+      const phaseChip = document.getElementById("phaseChip");
+      const finalWrap = document.getElementById("finalWrap");
+      const restartBtn = document.getElementById("restartBtn");
+      const shareBtn = document.getElementById("shareBtn");
+      const userReflectionText = document.getElementById("userReflectionText");
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#039;");
+      }
+
+      async function submitAnswers() {
+        const freeText = answers[questions.length - 1] || "";
+
+        const payload = {
+          answers: answers,
+          freeText: freeText,
+          source: "osservatorio",
+          version: "v1"
+        };
+
+        try {
+          const response = await fetch("/api/submit", {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json"
+            },
+            body: JSON.stringify(payload)
+          });
+
+          if (!response.ok) {
+            throw new Error("Errore invio dati");
+          }
+
+          return true;
+        } catch (error) {
+          console.error("Errore salvataggio:", error);
+          return false;
+        }
+      }
+
+      function startFlow() {
+        flowWrap.style.display = "block";
+        finalWrap.style.display = "none";
+        renderQuestion();
+        flowWrap.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+
+      function renderQuestion() {
+        const q = questions[current];
+        const total = questions.length;
+
+        progressMeta.textContent = "Passaggio " + (current + 1) + " di " + total;
+        progressBar.style.width = (((current + 1) / total) * 100) + "%";
+        phaseChip.textContent = "Sezione: " + q.phase;
+
+        let html = `
+          <div class="phase-title">${escapeHtml(q.phase)}</div>
+          <h2 class="question-title">${escapeHtml(q.title)}</h2>
+          <div class="question-text">${escapeHtml(q.text)}</div>
+        `;
+
+        if (q.note) {
+          html += `<div class="mini-note">${escapeHtml(q.note)}</div>`;
+        }
+
+        if (q.freeText) {
+          const currentValue = answers[current] || "";
+          html += `
+            <div class="free-box">
+              <label for="freeReflection">La tua voce</label>
+              <textarea id="freeReflection" placeholder="Scrivi qui la tua riflessione...">${escapeHtml(currentValue)}</textarea>
+            </div>
+          `;
+        } else {
+          html += `<div class="answers">`;
+          q.options.forEach((opt) => {
+            const selected = answers[current] === opt ? "selected" : "";
+            html += `
+              <button type="button" class="answer-btn ${selected}" data-answer="${escapeHtml(opt)}">
+                ${escapeHtml(opt)}
+              </button>
+            `;
+          });
+          html += `</div>`;
+        }
+
+        html += `
+          <div class="nav-row">
+            <div class="nav-left">
+              <button type="button" class="nav-btn" id="prevBtn" ${current === 0 ? "disabled" : ""}>Indietro</button>
+            </div>
+            <div class="nav-right">
+              ${q.freeText
+                ? `<button type="button" class="nav-btn primary" id="nextBtn">Concludi</button>`
+                : `<button type="button" class="nav-btn primary" id="nextBtn" ${answers[current] ? "" : "disabled"}>Continua</button>`
+              }
+            </div>
+          </div>
+        `;
+
+        questionWrap.classList.remove("reveal");
+        questionWrap.innerHTML = html;
+        void questionWrap.offsetWidth;
+        questionWrap.classList.add("reveal");
+
+        if (!q.freeText) {
+          const optionButtons = questionWrap.querySelectorAll(".answer-btn");
+          optionButtons.forEach(btn => {
+            btn.addEventListener("click", function () {
+              answers[current] = this.getAttribute("data-answer");
+              renderQuestion();
+            });
+          });
+        }
+
+        const prevBtn = document.getElementById("prevBtn");
+        const nextBtn = document.getElementById("nextBtn");
+
+        prevBtn.addEventListener("click", function () {
+          if (current > 0) {
+            if (q.freeText) saveFreeText();
+            current -= 1;
+            renderQuestion();
+          }
+        });
+
+        nextBtn.addEventListener("click", function () {
+          if (q.freeText) {
+            saveFreeText();
+            showFinal();
+            return;
+          }
+
+          if (!answers[current]) return;
+          current += 1;
+          renderQuestion();
+        });
+      }
+
+      function saveFreeText() {
+        const textarea = document.getElementById("freeReflection");
+        if (textarea) {
+          answers[current] = textarea.value.trim();
+        }
+      }
+
+      async function showFinal() {
+        const reflection = answers[questions.length - 1];
+
+        const saved = await submitAnswers();
+
+        if (!saved) {
+          console.warn("I dati non sono stati salvati.");
+        }
+
+        userReflectionText.textContent = reflection && reflection.trim()
+          ? reflection.trim()
+          : "Nessuna riflessione testuale è stata inserita.";
+
+        flowWrap.style.display = "none";
+        finalWrap.style.display = "block";
+        finalWrap.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+
+      function restartFlow() {
+        for (let i = 0; i < answers.length; i++) {
+          answers[i] = null;
+        }
+        current = 0;
+        finalWrap.style.display = "none";
+        startFlow();
+      }
+
+      function shareReflection() {
+        const text = "Quanto siamo davvero liberi? Una riflessione civica nata a San Marino sul riconoscimento della persona, sui supporti alla decisione, sulla libertà di scelta e sul diritto di costruire il proprio percorso di vita.";
+        if (navigator.share) {
+          navigator.share({
+            title: "Quanto siamo davvero liberi?",
+            text: text,
+            url: window.location.href
+          }).catch(() => {});
+        } else if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text + " " + window.location.href)
+            .then(() => alert("Testo e link copiati negli appunti."))
+            .catch(() => alert("Condivisione non disponibile su questo dispositivo."));
+        } else {
+          alert("Condivisione non disponibile su questo dispositivo.");
+        }
+      }
+
+      startBtn.addEventListener("click", startFlow);
+      restartBtn.addEventListener("click", restartFlow);
+      shareBtn.addEventListener("click", shareReflection);
+    })();
+  </script>
+</body>
+</html>
